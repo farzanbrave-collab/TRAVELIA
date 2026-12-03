@@ -7,7 +7,7 @@ import Article from './views/Article.vue'
 import Admin from './views/Admin.vue'
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: () => ({ top: 0, behavior: 'instant' }),
   routes: [
     { path: '/', component: Home },
     { path: '/trips/:id', component: TripDetails },
