@@ -43,31 +43,29 @@ onMounted(async()=>{
     <div class="plane-scene" aria-label="تصویرسازی هواپیمای مسافربری سه‌بعدی">
       <div class="plane-orbit orbit-one"></div><div class="plane-orbit orbit-two"></div>
       <svg class="airplane-3d" viewBox="0 0 760 430" role="img" aria-label="هواپیمای مسافربری">
-        <defs>
-          <linearGradient id="fuselage" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#dce8ee"/><stop offset=".7" stop-color="#8299a8"/><stop offset="1" stop-color="#f8fbfc"/></linearGradient>
-          <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf3f7"/><stop offset=".55" stop-color="#7891a1"/><stop offset="1" stop-color="#263e50"/></linearGradient>
-          <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6b77d"/><stop offset="1" stop-color="#9a7541"/></linearGradient>
-          <filter id="planeShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
-        </defs>
-        <ellipse cx="390" cy="340" rx="245" ry="25" fill="#000" opacity=".22" filter="url(#planeShadow)"/>
-        <g transform="translate(22 2) rotate(-8 380 210)">
-          <path d="M92 235 354 183 568 32 621 44 490 173 671 143 706 165 491 230 659 287 641 309 431 259 278 346 232 334 334 246 100 265Z" fill="url(#wing)" stroke="#d9e4e9" stroke-width="2"/>
-          <path d="M95 220 166 206 234 125 270 130 229 206 332 185 398 190 288 229 185 259 96 246Z" fill="url(#wing)" stroke="#c7d7df" stroke-width="2"/>
-          <path d="M67 224 Q86 207 127 203 L613 175 Q662 174 698 195 Q714 205 696 218 Q681 231 635 237 L130 271 Q81 274 64 253 Q55 239 67 224Z" fill="url(#fuselage)" stroke="#fff" stroke-width="3"/>
-          <path d="M630 177 Q688 176 704 197 Q713 210 694 222 Q678 233 635 237 L617 238 Q658 213 630 177Z" fill="#b9cbd4"/>
-          <path d="M84 226 Q91 216 122 213 L176 209 165 265 126 269 Q88 270 72 253Z" fill="#b5c9d4"/>
-          <path d="M101 225 160 219 153 240 96 247Z" fill="#203b50"/>
-          <path d="M176 211 596 184" stroke="#c6a66b" stroke-width="5"/>
-          <path d="M178 225 585 199" stroke="#8097a4" stroke-width="1.5" opacity=".6"/>
-          <g fill="#355268"><path d="M203 216l18-1-2 8-18 1zM239 214l18-1-2 8-18 1zM275 212l18-1-2 8-18 1zM311 210l18-1-2 8-18 1zM347 208l18-1-2 8-18 1zM383 206l18-1-2 8-18 1zM419 204l18-1-2 8-18 1zM455 202l18-1-2 8-18 1zM491 200l18-1-2 8-18 1zM527 198l18-1-2 8-18 1z"/></g>
-          <path d="M282 251 379 245 444 274 438 289 366 278 293 268Z" fill="#b7c8d0" stroke="#eaf1f4" stroke-width="2"/>
-          <path d="M356 242 408 238 432 263 427 275 388 269Z" fill="#263e50"/>
-          <path d="M467 239 509 237 534 258 529 270 492 263Z" fill="#263e50"/>
-          <path d="M222 259 252 257 275 276 269 285 239 278Z" fill="#b9cbd4"/>
-          <path d="M585 185 617 180 634 190 603 198Z" fill="#243f52"/>
-          <path d="M95 250 128 248 141 259 110 265Z" fill="url(#blue)"/>
-        </g>
-      </svg>
+<defs>
+<linearGradient id="jetBody" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#dce7ec"/><stop offset=".78" stop-color="#9eb1bc"/><stop offset="1" stop-color="#f8fbfc"/></linearGradient>
+<linearGradient id="jetWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbfc"/><stop offset=".55" stop-color="#b7c8d0"/><stop offset="1" stop-color="#607b8c"/></linearGradient>
+<linearGradient id="jetEngine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff5f7"/><stop offset=".5" stop-color="#718b9a"/><stop offset="1" stop-color="#263e50"/></linearGradient>
+<linearGradient id="jetGold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8f7043"/><stop offset=".5" stop-color="#e0c48e"/><stop offset="1" stop-color="#9a7541"/></linearGradient>
+<filter id="jetShadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<ellipse cx="388" cy="350" rx="250" ry="23" fill="#000" opacity=".24" filter="url(#jetShadow)"/>
+<g transform="translate(8 0) rotate(-8 380 215)">
+<path d="M337 205 492 48 551 53 466 211 548 371 497 381 365 254Z" fill="url(#jetWing)" stroke="#f5f8f9" stroke-width="2"/>
+<path d="M125 205 237 160 301 171 226 220 305 267 241 278 126 244Z" fill="url(#jetWing)" stroke="#d9e4e9" stroke-width="2"/>
+<path d="M105 213 167 193 204 151 241 153 218 203 260 207 260 229 211 236 235 284 198 284 166 245 108 237Z" fill="url(#jetWing)" stroke="#d9e4e9" stroke-width="2"/>
+<path d="M382 244 431 237 Q451 237 461 253 L472 281 Q474 296 457 302 L420 311 Q402 312 394 296Z" fill="url(#jetEngine)" stroke="#dce6eb" stroke-width="2"/>
+<ellipse cx="453" cy="270" rx="13" ry="24" transform="rotate(-18 453 270)" fill="#243e50"/><ellipse cx="454" cy="270" rx="6" ry="16" transform="rotate(-18 454 270)" fill="#9fb2bc"/>
+<path d="M305 251 352 244 Q371 245 380 261 L391 287 Q392 301 376 307 L340 316 Q320 316 312 300Z" fill="url(#jetEngine)" stroke="#dce6eb" stroke-width="2"/>
+<ellipse cx="374" cy="278" rx="12" ry="23" transform="rotate(-18 374 278)" fill="#243e50"/><ellipse cx="375" cy="278" rx="5" ry="15" transform="rotate(-18 375 278)" fill="#9fb2bc"/>
+<path d="M80 222 Q91 197 135 191 L635 166 Q674 165 700 185 Q720 200 700 218 Q680 237 637 240 L136 269 Q94 270 80 247 Q73 235 80 222Z" fill="url(#jetBody)" stroke="#fff" stroke-width="3"/>
+<path d="M634 167 Q685 165 704 187 Q718 204 700 220 Q681 237 637 240 L614 241 Q660 214 634 167Z" fill="#c0d0d8"/>
+<path d="M103 214 Q113 202 139 199 L178 197 167 221 105 228Z" fill="#1e3b50"/>
+<path d="M176 199 623 177" stroke="url(#jetGold)" stroke-width="5"/><path d="M175 208 616 187" stroke="#fff" stroke-width="2" opacity=".8"/>
+<g fill="#28465b"><rect x="199" y="202" width="13" height="5" rx="2"/><rect x="226" y="201" width="13" height="5" rx="2"/><rect x="253" y="200" width="13" height="5" rx="2"/><rect x="280" y="199" width="13" height="5" rx="2"/><rect x="307" y="198" width="13" height="5" rx="2"/><rect x="334" y="197" width="13" height="5" rx="2"/><rect x="361" y="196" width="13" height="5" rx="2"/><rect x="388" y="195" width="13" height="5" rx="2"/><rect x="415" y="194" width="13" height="5" rx="2"/><rect x="442" y="193" width="13" height="5" rx="2"/><rect x="469" y="192" width="13" height="5" rx="2"/><rect x="496" y="191" width="13" height="5" rx="2"/><rect x="523" y="190" width="13" height="5" rx="2"/><rect x="550" y="189" width="13" height="5" rx="2"/><rect x="577" y="188" width="13" height="5" rx="2"/></g>
+<path d="M145 255 614 230" stroke="#718b9a" stroke-width="2" opacity=".45"/><path d="M82 237 111 235 124 251 96 255Z" fill="url(#jetGold)"/>
+</g></svg>
       <div class="plane-caption"><span>TRAVELIA AIR EXPERIENCES</span><b>پرواز به سوی تجربه‌های تازه</b></div>
     </div>
   </div>
