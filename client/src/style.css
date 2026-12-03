@@ -23,3 +23,64 @@
 .plane-orbit {
   display: none;
 }
+
+
+/* Responsive layout and route-scroll fixes */
+html, body, #app { min-height: 100%; }
+body { overflow-x: clip; }
+img, svg, video, iframe { max-width: 100%; }
+.container-xl, .row, [class*="col-"] { min-width: 0; }
+
+.detail-page { width: 100%; }
+.detail-hero { width: 100%; }
+.detail-hero img { display: block; }
+.detail-overlay { max-width: 100%; }
+.detail-overlay h1,
+.detail-overlay p,
+.detail-block p,
+.itinerary span,
+.booking-fact b { overflow-wrap: anywhere; }
+.detail-page .row { min-width: 0; }
+.detail-page .col-lg-8,
+.detail-page .col-lg-4 { min-width: 0; }
+.booking-box { max-width: 100%; }
+.review-form textarea { max-width: 100%; min-height: 110px; resize: vertical; }
+
+@media (max-width: 991px) {
+  .detail-page { padding-top: 20px; padding-bottom: 55px; }
+  .detail-hero { height: clamp(250px, 42vw, 360px); }
+  .detail-overlay { padding: 38px 6%; }
+  .booking-box { position: static; }
+  .detail-page .row { --bs-gutter-y: 1.5rem; }
+}
+
+@media (max-width: 767px) {
+  .detail-page { padding-left: 16px; padding-right: 16px; }
+  .breadcrumb-line { margin: 10px 0 16px; line-height: 2; }
+  .detail-hero { height: 270px; }
+  .detail-overlay {
+    padding: 24px 20px;
+    background: linear-gradient(0deg, #071725dc 0%, #07172575 58%, #07172518 100%);
+    justify-content: flex-end;
+  }
+  .detail-overlay h1 { font-size: clamp(23px, 6vw, 30px); line-height: 1.6; }
+  .detail-overlay p { font-size: 11px; line-height: 2; margin-bottom: 0; }
+  .detail-block { padding: 22px 0; }
+  .detail-block h2 { font-size: 19px; line-height: 1.7; }
+  .detail-block > p { font-size: 11px; }
+  .itinerary div { align-items: flex-start; gap: 12px; line-height: 2; }
+  .service-tags span { max-width: 100%; overflow-wrap: anywhere; }
+  .booking-box { padding: 20px; }
+  .review-form { padding: 15px; }
+  .review-head { gap: 12px; flex-wrap: wrap; }
+  .toast-message { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+}
+
+@media (max-width: 420px) {
+  .detail-page { padding-left: 12px; padding-right: 12px; }
+  .detail-hero { height: 245px; }
+  .detail-overlay { padding: 18px 15px; }
+  .detail-overlay h1 { font-size: 23px; }
+  .detail-block h2 { font-size: 17px; }
+  .booking-box > strong { font-size: 20px; }
+}
