@@ -41,32 +41,99 @@ onMounted(async()=>{
       <div class="hero-trust"><span><Icon name="shield" :size="17"/> پشتیبانی سفر</span><span><Icon name="star" :size="17"/> انتخاب‌های منتخب</span></div>
     </div>
     <div class="plane-scene" aria-label="تصویرسازی هواپیمای مسافربری سه‌بعدی">
-      <div class="plane-orbit orbit-one"></div><div class="plane-orbit orbit-two"></div>
-      <svg class="airplane-3d" viewBox="0 0 760 430" role="img" aria-label="هواپیمای مسافربری">
-<defs>
-<linearGradient id="jetBody" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#dce7ec"/><stop offset=".78" stop-color="#9eb1bc"/><stop offset="1" stop-color="#f8fbfc"/></linearGradient>
-<linearGradient id="jetWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbfc"/><stop offset=".55" stop-color="#b7c8d0"/><stop offset="1" stop-color="#607b8c"/></linearGradient>
-<linearGradient id="jetEngine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff5f7"/><stop offset=".5" stop-color="#718b9a"/><stop offset="1" stop-color="#263e50"/></linearGradient>
-<linearGradient id="jetGold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8f7043"/><stop offset=".5" stop-color="#e0c48e"/><stop offset="1" stop-color="#9a7541"/></linearGradient>
-<filter id="jetShadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
-</defs>
-<ellipse cx="388" cy="350" rx="250" ry="23" fill="#000" opacity=".24" filter="url(#jetShadow)"/>
-<g transform="translate(8 0) rotate(-8 380 215)">
-<path d="M337 205 492 48 551 53 466 211 548 371 497 381 365 254Z" fill="url(#jetWing)" stroke="#f5f8f9" stroke-width="2"/>
-<path d="M125 205 237 160 301 171 226 220 305 267 241 278 126 244Z" fill="url(#jetWing)" stroke="#d9e4e9" stroke-width="2"/>
-<path d="M105 213 167 193 204 151 241 153 218 203 260 207 260 229 211 236 235 284 198 284 166 245 108 237Z" fill="url(#jetWing)" stroke="#d9e4e9" stroke-width="2"/>
-<path d="M382 244 431 237 Q451 237 461 253 L472 281 Q474 296 457 302 L420 311 Q402 312 394 296Z" fill="url(#jetEngine)" stroke="#dce6eb" stroke-width="2"/>
-<ellipse cx="453" cy="270" rx="13" ry="24" transform="rotate(-18 453 270)" fill="#243e50"/><ellipse cx="454" cy="270" rx="6" ry="16" transform="rotate(-18 454 270)" fill="#9fb2bc"/>
-<path d="M305 251 352 244 Q371 245 380 261 L391 287 Q392 301 376 307 L340 316 Q320 316 312 300Z" fill="url(#jetEngine)" stroke="#dce6eb" stroke-width="2"/>
-<ellipse cx="374" cy="278" rx="12" ry="23" transform="rotate(-18 374 278)" fill="#243e50"/><ellipse cx="375" cy="278" rx="5" ry="15" transform="rotate(-18 375 278)" fill="#9fb2bc"/>
-<path d="M80 222 Q91 197 135 191 L635 166 Q674 165 700 185 Q720 200 700 218 Q680 237 637 240 L136 269 Q94 270 80 247 Q73 235 80 222Z" fill="url(#jetBody)" stroke="#fff" stroke-width="3"/>
-<path d="M634 167 Q685 165 704 187 Q718 204 700 220 Q681 237 637 240 L614 241 Q660 214 634 167Z" fill="#c0d0d8"/>
-<path d="M103 214 Q113 202 139 199 L178 197 167 221 105 228Z" fill="#1e3b50"/>
-<path d="M176 199 623 177" stroke="url(#jetGold)" stroke-width="5"/><path d="M175 208 616 187" stroke="#fff" stroke-width="2" opacity=".8"/>
-<g fill="#28465b"><rect x="199" y="202" width="13" height="5" rx="2"/><rect x="226" y="201" width="13" height="5" rx="2"/><rect x="253" y="200" width="13" height="5" rx="2"/><rect x="280" y="199" width="13" height="5" rx="2"/><rect x="307" y="198" width="13" height="5" rx="2"/><rect x="334" y="197" width="13" height="5" rx="2"/><rect x="361" y="196" width="13" height="5" rx="2"/><rect x="388" y="195" width="13" height="5" rx="2"/><rect x="415" y="194" width="13" height="5" rx="2"/><rect x="442" y="193" width="13" height="5" rx="2"/><rect x="469" y="192" width="13" height="5" rx="2"/><rect x="496" y="191" width="13" height="5" rx="2"/><rect x="523" y="190" width="13" height="5" rx="2"/><rect x="550" y="189" width="13" height="5" rx="2"/><rect x="577" y="188" width="13" height="5" rx="2"/></g>
-<path d="M145 255 614 230" stroke="#718b9a" stroke-width="2" opacity=".45"/><path d="M82 237 111 235 124 251 96 255Z" fill="url(#jetGold)"/>
-</g></svg>
-      <div class="plane-caption"><span>TRAVELIA AIR EXPERIENCES</span><b>پرواز به سوی تجربه‌های تازه</b></div>
+
+<div class="plane-scene" aria-label="هواپیمای مسافربری">
+  <svg class="airplane-3d airplane-2d"
+       viewBox="0 0 760 300"
+       role="img"
+       aria-label="هواپیمای مسافربری سفید">
+
+    <defs>
+      <linearGradient id="planeBody" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ffffff"/>
+        <stop offset=".65" stop-color="#dce6eb"/>
+        <stop offset="1" stop-color="#a9bbc5"/>
+      </linearGradient>
+      <linearGradient id="planeWing" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#eaf1f4"/>
+        <stop offset="1" stop-color="#829aa8"/>
+      </linearGradient>
+    </defs>
+
+    <!-- سایه -->
+    <ellipse cx="380" cy="240" rx="285" ry="13"
+             fill="#000" opacity=".17"/>
+
+    <!-- بال عقب -->
+    <path d="M330 145 L445 65 L485 65 L415 157 Z"
+          fill="url(#planeWing)" stroke="#c6d4db" stroke-width="2"/>
+
+    <!-- دم افقی -->
+    <path d="M590 145 L655 105 L700 108 L660 159 Z"
+          fill="url(#planeWing)" stroke="#c6d4db" stroke-width="2"/>
+
+    <!-- دم عمودی -->
+    <path d="M620 143 L650 55 L685 55 L675 153 Z"
+          fill="#dce7ec" stroke="#c6d4db" stroke-width="2"/>
+
+    <!-- بال اصلی -->
+    <path d="M330 159 L445 230 L495 230 L420 151 Z"
+          fill="url(#planeWing)" stroke="#c6d4db" stroke-width="2"/>
+
+    <!-- بدنه -->
+    <path d="M65 148
+             Q82 119 125 116
+             L625 116
+             Q675 116 700 145
+             Q715 159 700 173
+             Q675 195 625 195
+             L125 195
+             Q80 193 65 166
+             Q59 157 65 148 Z"
+          fill="url(#planeBody)" stroke="#ffffff" stroke-width="3"/>
+
+    <!-- کابین خلبان -->
+    <path d="M76 146 Q94 123 125 123
+             L151 123 L137 151 L78 158 Z"
+          fill="#23445a"/>
+
+    <!-- خط طلایی -->
+    <path d="M150 128 L650 128"
+          stroke="#c9a66b" stroke-width="4"/>
+
+    <!-- پنجره‌ها -->
+    <g fill="#29485e">
+      <rect x="170" y="139" width="14" height="7" rx="3"/>
+      <rect x="198" y="139" width="14" height="7" rx="3"/>
+      <rect x="226" y="139" width="14" height="7" rx="3"/>
+      <rect x="254" y="139" width="14" height="7" rx="3"/>
+      <rect x="282" y="139" width="14" height="7" rx="3"/>
+      <rect x="310" y="139" width="14" height="7" rx="3"/>
+      <rect x="338" y="139" width="14" height="7" rx="3"/>
+      <rect x="366" y="139" width="14" height="7" rx="3"/>
+      <rect x="394" y="139" width="14" height="7" rx="3"/>
+      <rect x="422" y="139" width="14" height="7" rx="3"/>
+      <rect x="450" y="139" width="14" height="7" rx="3"/>
+      <rect x="478" y="139" width="14" height="7" rx="3"/>
+      <rect x="506" y="139" width="14" height="7" rx="3"/>
+      <rect x="534" y="139" width="14" height="7" rx="3"/>
+      <rect x="562" y="139" width="14" height="7" rx="3"/>
+    </g>
+
+    <!-- موتور -->
+    <path d="M340 185 Q350 170 370 173
+             L405 184 Q417 189 410 205
+             L398 221 Q390 229 375 220
+             L345 204 Q334 197 340 185 Z"
+          fill="#879eaa" stroke="#dce7ec" stroke-width="2"/>
+    <ellipse cx="402" cy="193" rx="7" ry="12" fill="#294356"/>
+
+    <!-- جزئیات بدنه -->
+    <path d="M140 182 L640 182"
+          stroke="#9eb1bb" stroke-width="2" opacity=".5"/>
+  </svg>
+</div>
+
     </div>
   </div>
   <div class="hero-bottom container-xl"><div class="hero-stat"><strong>{{ counters.trips.toLocaleString('fa-IR') }}+</strong><span>تور و تجربه سفر</span></div><div class="hero-stat"><strong>{{ counters.travelers.toLocaleString('fa-IR') }}+</strong><span>مسافر برنامه‌ریزی‌شده</span></div><div class="hero-stat"><strong>{{ counters.satisfaction.toLocaleString('fa-IR') }}٪</strong><span>رضایت هدف‌گذاری‌شده</span></div><div class="hero-stat-note">آمار نمایشی نسخه MVP</div></div>
