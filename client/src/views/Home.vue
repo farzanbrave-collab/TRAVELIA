@@ -42,7 +42,6 @@ onMounted(async()=>{
     </div>
     <div class="plane-scene" aria-label="تصویرسازی هواپیمای مسافربری سه‌بعدی">
 
-<div class="plane-scene" aria-label="هواپیمای مسافربری">
   <svg class="airplane-3d airplane-2d"
        viewBox="0 0 760 300"
        role="img"
@@ -132,8 +131,6 @@ onMounted(async()=>{
     <path d="M140 182 L640 182"
           stroke="#9eb1bb" stroke-width="2" opacity=".5"/>
   </svg>
-</div>
-
     </div>
   </div>
   <div class="hero-bottom container-xl"><div class="hero-stat"><strong>{{ counters.trips.toLocaleString('fa-IR') }}+</strong><span>تور و تجربه سفر</span></div><div class="hero-stat"><strong>{{ counters.travelers.toLocaleString('fa-IR') }}+</strong><span>مسافر برنامه‌ریزی‌شده</span></div><div class="hero-stat"><strong>{{ counters.satisfaction.toLocaleString('fa-IR') }}٪</strong><span>رضایت هدف‌گذاری‌شده</span></div><div class="hero-stat-note">آمار نمایشی نسخه MVP</div></div>
