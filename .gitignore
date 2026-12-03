@@ -1,23 +1,28 @@
 # Dependencies
 node_modules/
+**/node_modules/
 
 # Environment and secrets
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
-# Build output and caches
-dist/
-.vite/
-coverage/
-
-# Runtime data and uploads
-server/data/*.json
-!server/data/.gitkeep
+# Private runtime data (public demo catalogue remains tracked)
+server/data/users.json
+server/data/reviews.json
+server/data/bookings.json
 server/uploads/*
 !server/uploads/.gitkeep
 
-# Logs
+# Build output and caches
+dist/
+**/dist/
+.vite/
+**/.vite/
+coverage/
 *.log
 npm-debug.log*
 yarn-debug.log*

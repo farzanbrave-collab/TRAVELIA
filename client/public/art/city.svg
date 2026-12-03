@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+    <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#dfe5ec"/><stop offset="1" stop-color="#f8f6ef"/></linearGradient></defs>
+    <rect width="900" height="600" fill="url(#g)"/>
+    <circle cx="690" cy="130" r="64" fill="#c6a66b" opacity=".8"/>
+    <path d="M0 370 Q180 280 340 360 T680 330 T900 350 V600 H0Z" fill="#60798d" opacity=".9"/>
+    <path d="M0 450 Q180 390 360 450 T720 420 T900 440 V600 H0Z" fill="#263e50" opacity=".75"/>
+    <path d="M0 510 Q230 470 440 510 T900 500 V600 H0Z" fill="#c6a66b" opacity=".45"/>
+    <text x="55" y="540" fill="#fff" font-family="Arial,sans-serif" font-size="26" letter-spacing="8">CITY STORIES</text>
+    </svg>
