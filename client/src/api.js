@@ -1,7 +1,7 @@
 
 import { useAuthStore } from './stores/auth'
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api').replace(/\/$/, '')
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? 'https://travelia-api-farzan.onrender.com/api' : 'http://localhost:4000/api')).replace(/\/$/, '')
 
 export async function api(path, options = {}) {
   const auth = useAuthStore()
