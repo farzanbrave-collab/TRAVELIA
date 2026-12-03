@@ -9,7 +9,7 @@ const menuOpen = ref(false)
 <template>
 <header class="site-header">
   <div class="container-xl header-inner">
-    <RouterLink to="/" class="brand"><span class="brand-symbol">T</span><span>TRAVELIA<small>JOURNEYS MADE BEAUTIFUL</small></span></RouterLink>
+    <RouterLink to="/" class="brand"><img class="brand-logo" src="/brand.svg" alt="TRAVELIA logo"/><span>TRAVELIA<small>JOURNEYS MADE BEAUTIFUL</small></span></RouterLink>
     <button class="mobile-menu" @click="menuOpen = !menuOpen" aria-label="باز کردن منو"><Icon :name="menuOpen ? 'close' : 'menu'"/></button>
     <nav :class="{ 'nav-open': menuOpen }">
       <RouterLink @click="menuOpen=false" to="/">خانه</RouterLink>
