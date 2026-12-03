@@ -16,7 +16,7 @@ if (!SECRET) throw new Error('JWT_SECRET is required in production.')
 app.disable('x-powered-by')
 const dataDir=path.join(__dirname,'data'), uploadDir=path.join(__dirname,'uploads')
 fs.mkdirSync(dataDir,{recursive:true});fs.mkdirSync(uploadDir,{recursive:true})
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173')
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173,https://travelia-web-farzan.onrender.com')
   .split(',').map(value => value.trim()).filter(Boolean)
 app.use(cors({ origin(origin, callback) {
   if (!origin || allowedOrigins.includes(origin)) return callback(null, true)
@@ -76,7 +76,7 @@ const upload=multer({storage,limits:{fileSize:5*1024*1024,files:1},fileFilter:(r
 app.get('/api/health',(req,res)=>res.json({ok:true}))
 app.post('/api/auth/register',rateLimit({max:8}),async(req,res)=>{
  const {name,email,password}=req.body||{}
- if(!name||String(name).length>80||!/^\\S+@\\S+\\.\\S+$/.test(String(email||''))||!password||String(password).length<8||String(password).length>128)return res.status(400).json({message:'نام، ایمیل و رمز عبور حداقل ۸ کاراکتری لازم است.'})
+ if(!name||String(name).length>80||!/^\S+@\S+\.\S+$/.test(String(email||''))||!password||String(password).length<8||String(password).length>128)return res.status(400).json({message:'نام، ایمیل و رمز عبور حداقل ۸ کاراکتری لازم است.'})
  if(users.some(u=>u.email.toLowerCase()===email.toLowerCase()))return res.status(409).json({message:'این ایمیل قبلاً ثبت شده است.'})
  const user={id:id(),name,email:email.toLowerCase(),password:await bcrypt.hash(password,10),role:'user'};users.push(user);write('users',users);res.json({token:tokenFor(user),user:{id:user.id,name:user.name,email:user.email,role:user.role}})
 })
