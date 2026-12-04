@@ -2,12 +2,12 @@
 import {ref,onMounted,computed} from 'vue'
 import {api} from '../api'
 import {useAuthStore} from '../stores/auth'
-const auth=useAuthStore(),tab=ref('trips'),trips=ref([]),articles=ref([]),bookings=ref([]),users=ref([]),reviews=ref([]),replyDrafts=ref({}),error=ref(''),message=ref('')
+const auth=useAuthStore(),tab=ref('trips'),trips=ref([]),articles=ref([]),bookings=ref([]),users=ref([]),reviews=ref([]),replyDrafts=ref({}),error=ref(''),message=ref(''),loadingData=ref(false)
 const tripForm=ref({city:'',country:'ایران',title:'',category:'داخلی',days:'۳ شب و ۴ روز',price:10000000,summary:'',description:'',itinerary:'روز اول: ورود و استقرار\\nروز دوم: گشت شهری\\nروز سوم: بازگشت',services:'اقامت\\nپشتیبانی',artKey:'sea'})
 const articleForm=ref({title:'',excerpt:'',body:'<p>متن مقاله را اینجا بنویسید.</p>'})
 const imageFile=ref(null),editingId=ref(null)
 const headers=()=>({Authorization:`Bearer ${auth.token}`})
-async function refresh(){try{const [t,a,b,u,r]=await Promise.all([api('/trips'),api('/articles'),api('/admin/bookings',{headers:headers()}),api('/admin/users',{headers:headers()}),api('/admin/reviews',{headers:headers()})]);trips.value=t.trips;articles.value=a.articles;bookings.value=b.bookings;users.value=u.users;reviews.value=r.reviews}catch(e){error.value=e.message}}
+async function refresh(){loadingData.value=true;error.value='';const tasks=await Promise.allSettled([api('/trips'),api('/articles'),api('/admin/bookings'),api('/admin/users'),api('/admin/reviews')]);const [t,a,b,u,r]=tasks;if(t.status==='fulfilled')trips.value=t.value.trips||[];if(a.status==='fulfilled')articles.value=a.value.articles||[];if(b.status==='fulfilled')bookings.value=b.value.bookings||[];if(u.status==='fulfilled')users.value=u.value.users||[];if(r.status==='fulfilled')reviews.value=r.value.reviews||[];const failed=tasks.filter(x=>x.status==='rejected');if(failed.length)error.value=failed.map(x=>x.reason?.message||'خطا در دریافت اطلاعات').join(' | ');loadingData.value=false}
 function chooseImage(e){imageFile.value=e.target.files?.[0]||null}
 async function saveTrip(){
  try{const fd=new FormData();Object.entries(tripForm.value).forEach(([k,v])=>fd.append(k,v));if(imageFile.value)fd.append('image',imageFile.value)
@@ -45,6 +45,21 @@ onMounted(refresh)
     </section>
     <section v-if="tab==='articles'" class="admin-panel"><h2>انتشار مقاله جدید</h2><form class="row g-3" @submit.prevent="saveArticle"><div class="col-12"><label>عنوان<input v-model="articleForm.title" required class="form-control"></label></div><div class="col-12"><label>خلاصه<input v-model="articleForm.excerpt" required class="form-control"></label></div><div class="col-12"><label>متن مقاله (HTML ساده مجاز است)<textarea v-model="articleForm.body" rows="8" class="form-control"></textarea></label></div><div class="col-12"><button class="btn btn-dark rounded-0">انتشار مقاله</button></div></form><hr><h3>مقالات منتشرشده</h3><div v-for="a in articles" :key="a.id" class="admin-list-row"><span>{{a.title}}</span><button class="btn btn-sm btn-outline-danger" @click="deleteArticle(a.id)">حذف</button></div></section>
     <section v-if="tab==='bookings'" class="admin-panel"><h2>درخواست‌های رزرو</h2><div class="table-responsive"><table class="table"><thead><tr><th>مسافر</th><th>تور</th><th>تاریخ</th><th>تعداد</th><th>وضعیت</th><th>تغییر وضعیت</th></tr></thead><tbody><tr v-for="b in bookings" :key="b.id"><td>{{b.userName}}<small class="d-block">{{b.phone}}</small></td><td>{{b.tripCity}}</td><td>{{b.date}}</td><td>{{b.guests}}</td><td>{{b.status}}</td><td><select class="form-select form-select-sm" :value="b.status" @change="updateBooking(b.id,$event.target.value)"><option>در انتظار بررسی</option><option>تأیید اولیه</option><option>رد شده</option></select></td></tr></tbody></table></div></section>
+    <section v-if="tab==='users'" class="admin-panel">
+      <h2>کاربران ثبت‌نام‌شده ({{users.length.toLocaleString('fa-IR')}})</h2>
+      <div v-if="!users.length" class="alert alert-light">کاربری برای نمایش وجود ندارد یا اطلاعات دریافت نشده است.</div>
+      <div v-else class="table-responsive"><table class="table align-middle"><thead><tr><th>نام</th><th>ایمیل</th><th>نوع حساب</th><th>تاریخ عضویت</th></tr></thead><tbody><tr v-for="u in users" :key="u.id"><td>{{u.name||'—'}}</td><td dir="ltr">{{u.email}}</td><td>{{u.role==='admin'?'مدیر':'کاربر'}}</td><td>{{dateText(u.createdAt)}}</td></tr></tbody></table></div>
+    </section>
+    <section v-if="tab==='reviews'" class="admin-panel">
+      <h2>نظرات کاربران ({{reviews.length.toLocaleString('fa-IR')}})</h2>
+      <div v-if="!reviews.length" class="alert alert-light">هنوز نظری ثبت نشده است.</div>
+      <article v-for="r in reviews" :key="r.id" class="admin-review-item">
+        <div class="admin-list-row"><strong>{{r.userName||'کاربر'}} · {{r.tripTitle||'تور'}}</strong><span>★ {{r.rating}} از ۵ · {{dateText(r.createdAt)}}</span></div>
+        <p>{{r.comment}}</p><div v-if="r.adminReply" class="admin-review-reply"><strong>پاسخ فعلی مدیر</strong><p>{{r.adminReply}}</p></div>
+        <label class="d-block mt-3">پاسخ مدیر<textarea v-model="replyDrafts[r.id]" class="form-control" rows="2" :placeholder="r.adminReply||'پاسخ خود را بنویسید...'"></textarea></label>
+        <div class="d-flex gap-2 mt-2"><button class="btn btn-sm btn-dark" @click="replyReview(r.id)">ثبت پاسخ</button><button class="btn btn-sm btn-outline-danger" @click="deleteReview(r.id)">حذف نظر</button></div>
+      </article>
+    </section>
   </template>
 </main>
 </template>
