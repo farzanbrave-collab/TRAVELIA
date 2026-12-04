@@ -86,7 +86,7 @@ app.post('/api/auth/register',rateLimit({max:8}),async(req,res)=>{
  const {name,email,password}=req.body||{}
  if(!name||String(name).length>80||!/^\S+@\S+\.\S+$/.test(String(email||''))||!password||String(password).length<8||String(password).length>128)return res.status(400).json({message:'نام، ایمیل و رمز عبور حداقل ۸ کاراکتری لازم است.'})
  if(users.some(u=>u.email.toLowerCase()===email.toLowerCase()))return res.status(409).json({message:'این ایمیل قبلاً ثبت شده است.'})
- const user={id:id(),name,email:email.toLowerCase(),password:await bcrypt.hash(password,10),role:'user'};users.push(user);write('users',users);res.json({token:tokenFor(user),user:{id:user.id,name:user.name,email:user.email,role:user.role}})
+ const user={id:id(),name,email:email.toLowerCase(),password:await bcrypt.hash(password,10),role:'user',createdAt:new Date().toISOString()};users.push(user);write('users',users);res.json({token:tokenFor(user),user:{id:user.id,name:user.name,email:user.email,role:user.role}})
 })
 app.post('/api/auth/login',rateLimit({max:8}),async(req,res)=>{
  const {email,password}=req.body||{},user=users.find(u=>u.email.toLowerCase()===String(email||'').toLowerCase())
@@ -107,7 +107,7 @@ app.get('/api/me/bookings',auth,(req,res)=>{
 })
 app.get('/api/trips',(req,res)=>res.json({trips}))
 app.get('/api/trips/:id',(req,res)=>{const trip=trips.find(t=>t.id===req.params.id);if(!trip)return res.status(404).json({message:'تور پیدا نشد.'});res.json({trip,reviews:reviews.filter(r=>r.tripId===trip.id)})})
-app.post('/api/trips/:id/reviews',auth,(req,res)=>{
+app.post('/api/trips/:id/reviews',auth,rateLimit({windowMs:10*60*1000,max:3}),(req,res)=>{
  const trip=trips.find(t=>t.id===req.params.id),{rating,comment}=req.body||{}
  if(!trip)return res.status(404).json({message:'تور پیدا نشد.'})
  if(!Number.isInteger(rating)||rating<1||rating>5||!comment||comment.trim().length<5)return res.status(400).json({message:'امتیاز و نظر معتبر وارد کن.'})
@@ -116,12 +116,16 @@ app.post('/api/trips/:id/reviews',auth,(req,res)=>{
 })
 app.get('/api/articles',(req,res)=>res.json({articles:articles.map(({body,...a})=>a)}))
 app.get('/api/articles/:id',(req,res)=>{const article=articles.find(a=>a.id===req.params.id);if(!article)return res.status(404).json({message:'مقاله پیدا نشد.'});res.json({article})})
-app.post('/api/bookings',auth,(req,res)=>{
+app.post('/api/bookings',auth,rateLimit({windowMs:10*60*1000,max:3}),(req,res)=>{
  const {tripId,date,guests,phone}=req.body||{},trip=trips.find(t=>t.id===tripId)
  if(!trip||!date||!Number.isInteger(Number(guests))||Number(guests)<1||!/^09\d{9}$/.test(phone||''))return res.status(400).json({message:'اطلاعات درخواست کامل یا معتبر نیست.'})
  const b={id:id(),tripId,userId:req.user.id,userName:req.user.name,tripCity:trip.city,date,guests:Number(guests),phone,status:'در انتظار بررسی',createdAt:new Date().toISOString()}
  bookings.push(b);write('bookings',bookings);res.json({booking:b})
 })
+app.get('/api/admin/users',auth,admin,(req,res)=>res.json({users:users.map(({id,name,email,role,createdAt})=>({id,name,email,role,createdAt:createdAt||null})).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0))}))
+app.get('/api/admin/reviews',auth,admin,(req,res)=>res.json({reviews:reviews.map(r=>({...r,tripTitle:trips.find(t=>t.id===r.tripId)?.title||trips.find(t=>t.id===r.tripId)?.city||'تور حذف‌شده'})).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))}))
+app.delete('/api/admin/reviews/:id',auth,admin,(req,res)=>{const before=reviews.length;reviews=reviews.filter(r=>r.id!==req.params.id);if(reviews.length===before)return res.status(404).json({message:'نظر پیدا نشد.'});write('reviews',reviews);res.json({ok:true})})
+app.patch('/api/admin/reviews/:id/reply',auth,admin,(req,res)=>{const r=reviews.find(x=>x.id===req.params.id),reply=String(req.body?.reply||'').trim();if(!r)return res.status(404).json({message:'نظر پیدا نشد.'});if(!reply||reply.length>1000)return res.status(400).json({message:'پاسخ باید بین ۱ تا ۱۰۰۰ نویسه باشد.'});r.adminReply=reply;r.repliedAt=new Date().toISOString();write('reviews',reviews);res.json({review:r})})
 app.get('/api/admin/bookings',auth,admin,(req,res)=>res.json({bookings}))
 app.patch('/api/admin/bookings/:id',auth,admin,(req,res)=>{const b=bookings.find(x=>x.id===req.params.id);if(!b)return res.status(404).json({message:'رزرو پیدا نشد.'});b.status=req.body.status||b.status;write('bookings',bookings);res.json({booking:b})})
 function cleanTrip(body,image){
