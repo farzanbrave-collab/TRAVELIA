@@ -4,18 +4,18 @@ import { api } from '../api'
 import { useAuthStore } from '../stores/auth'
 const emit = defineEmits(['auth'])
 const auth = useAuthStore()
-const profile = ref(null), bookings = ref([]), loading = ref(true), error = ref('')
+const profile = ref(null), bookings = ref([]), loading = ref(true), error = ref(''), refreshing = ref(false)
 const totalGuests = computed(() => bookings.value.reduce((sum, item) => sum + Number(item.guests || 0), 0))
 const dateText = value => value ? new Date(value).toLocaleDateString('fa-IR') : '—'
 const statusClass = status => status === 'رد شده' ? 'status-rejected' : status === 'تأیید اولیه' ? 'status-approved' : 'status-pending'
 async function load() {
-  loading.value = true; error.value = ''
-  try {
-    const [me, mine] = await Promise.all([api('/me'), api('/me/bookings')])
-    profile.value = me.user
-    bookings.value = mine.bookings
-  } catch (e) { error.value = e.message }
-  finally { loading.value = false }
+  loading.value = true; refreshing.value = true; error.value = ''
+  const results = await Promise.allSettled([api('/me'), api('/me/bookings')])
+  if (results[0].status === 'fulfilled') profile.value = results[0].value.user || null
+  if (results[1].status === 'fulfilled') bookings.value = Array.isArray(results[1].value.bookings) ? results[1].value.bookings : []
+  const failed = results.filter(x => x.status === 'rejected')
+  if (failed.length) error.value = failed.map(x => x.reason?.message || 'خطا در دریافت اطلاعات').join(' | ')
+  loading.value = false; refreshing.value = false
 }
 onMounted(() => { if (auth.token) load(); else loading.value = false })
 </script>
@@ -27,7 +27,7 @@ onMounted(() => { if (auth.token) load(); else loading.value = false })
     <button class="btn btn-dark rounded-0" @click="emit('auth')">ورود / ثبت‌نام</button>
   </section>
   <template v-else>
-    <div class="account-heading"><div><span class="eyebrow">YOUR TRAVEL SPACE</span><h1>پنل کاربری</h1><p>سلام {{ auth.user.name }}، از اینجا می‌توانی درخواست‌های سفرت را پیگیری کنی.</p></div><button class="btn btn-outline-dark btn-sm rounded-0" @click="load">به‌روزرسانی</button></div>
+    <div class="account-heading"><div><span class="eyebrow">YOUR TRAVEL SPACE</span><h1>پنل کاربری</h1><p>سلام {{ auth.user.name }}، از اینجا می‌توانی درخواست‌های سفرت را پیگیری کنی.</p></div><button class="btn btn-outline-dark btn-sm rounded-0" @click="load" :disabled="refreshing">{{ refreshing ? 'در حال دریافت...' : 'به‌روزرسانی' }}</button></div>
     <div v-if="loading" class="account-loading">در حال دریافت اطلاعات حساب...</div>
     <div v-else>
       <div v-if="error" class="alert alert-warning">{{ error }}</div>
