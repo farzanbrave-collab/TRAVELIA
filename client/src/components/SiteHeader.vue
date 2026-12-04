@@ -19,6 +19,7 @@ const menuOpen = ref(false)
     </nav>
     <div class="header-actions">
       <RouterLink v-if="auth.user?.role === 'admin'" to="/admin" class="admin-shortcut">مدیریت</RouterLink>
+      <RouterLink v-if="auth.user && auth.user.role !== 'admin'" to="/account" class="account-shortcut">حساب کاربری</RouterLink>
       <span v-if="auth.user" class="user-chip">{{ auth.user.name }}</span>
       <button v-if="auth.user" class="btn btn-outline-dark btn-sm rounded-0" @click="auth.logout()">خروج</button>
       <button v-else class="btn btn-dark btn-sm rounded-0 px-3" @click="emit('auth')">ورود / ثبت‌نام</button>
