@@ -6,7 +6,7 @@ import Skeleton from '../components/Skeleton.vue'
 import Icon from '../components/Icon.vue'
 const emit = defineEmits(['auth'])
 const trips = ref([]), loading = ref(true), error = ref('')
-const search = ref(''), category = ref('همه'), maxPrice = ref(100000000), sort = ref('recommended')
+const search = ref(''), category = ref('همه'), maxPrice = ref(1000000000000), sort = ref('recommended')
 const counters = ref({ trips:0, travelers:0, satisfaction:0 })
 const target = { trips: 28, travelers: 1280, satisfaction: 98 }
 function animateCounters() {
@@ -142,7 +142,7 @@ onMounted(async()=>{
     <label class="search-box"><Icon name="search"/><input v-model="search" placeholder="مقصد، کشور یا عنوان تور..." aria-label="جستجوی مقصد"></label>
     <select v-model="category" aria-label="نوع سفر"><option>همه</option><option>داخلی</option><option>خارجی</option></select>
     <select v-model="sort" aria-label="مرتب‌سازی"><option value="recommended">مرتب‌سازی: پیشنهادی</option><option value="cheap">ارزان‌ترین</option><option value="expensive">گران‌ترین</option></select>
-    <select v-model.number="maxPrice" aria-label="حداکثر قیمت"><option :value="100000000">همه قیمت‌ها</option><option :value="15000000">تا ۱۵ میلیون</option><option :value="30000000">تا ۳۰ میلیون</option><option :value="50000000">تا ۵۰ میلیون</option></select>
+    <select v-model.number="maxPrice" aria-label="حداکثر قیمت"><option :value="1000000000000">همه قیمت‌ها</option><option :value="15000000">تا ۱۵ میلیون</option><option :value="30000000">تا ۳۰ میلیون</option><option :value="50000000">تا ۵۰ میلیون</option></select>
   </div>
   <div v-if="error" class="alert alert-warning">{{ error }} — سرور را اجرا کن و صفحه را تازه‌سازی کن.</div>
   <div class="row g-4" v-if="loading"><div class="col-md-6 col-lg-4" v-for="n in 6" :key="n"><Skeleton/></div></div>
