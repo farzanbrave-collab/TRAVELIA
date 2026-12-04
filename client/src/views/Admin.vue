@@ -2,12 +2,12 @@
 import {ref,onMounted,computed} from 'vue'
 import {api} from '../api'
 import {useAuthStore} from '../stores/auth'
-const auth=useAuthStore(),tab=ref('trips'),trips=ref([]),articles=ref([]),bookings=ref([]),error=ref(''),message=ref('')
+const auth=useAuthStore(),tab=ref('trips'),trips=ref([]),articles=ref([]),bookings=ref([]),users=ref([]),reviews=ref([]),replyDrafts=ref({}),error=ref(''),message=ref('')
 const tripForm=ref({city:'',country:'ایران',title:'',category:'داخلی',days:'۳ شب و ۴ روز',price:10000000,summary:'',description:'',itinerary:'روز اول: ورود و استقرار\\nروز دوم: گشت شهری\\nروز سوم: بازگشت',services:'اقامت\\nپشتیبانی',artKey:'sea'})
 const articleForm=ref({title:'',excerpt:'',body:'<p>متن مقاله را اینجا بنویسید.</p>'})
 const imageFile=ref(null),editingId=ref(null)
 const headers=()=>({Authorization:`Bearer ${auth.token}`})
-async function refresh(){try{const [t,a,b]=await Promise.all([api('/trips'),api('/articles'),api('/admin/bookings',{headers:headers()})]);trips.value=t.trips;articles.value=a.articles;bookings.value=b.bookings}catch(e){error.value=e.message}}
+async function refresh(){try{const [t,a,b,u,r]=await Promise.all([api('/trips'),api('/articles'),api('/admin/bookings',{headers:headers()}),api('/admin/users',{headers:headers()}),api('/admin/reviews',{headers:headers()})]);trips.value=t.trips;articles.value=a.articles;bookings.value=b.bookings;users.value=u.users;reviews.value=r.reviews}catch(e){error.value=e.message}}
 function chooseImage(e){imageFile.value=e.target.files?.[0]||null}
 async function saveTrip(){
  try{const fd=new FormData();Object.entries(tripForm.value).forEach(([k,v])=>fd.append(k,v));if(imageFile.value)fd.append('image',imageFile.value)
@@ -19,7 +19,7 @@ function editTrip(t){editingId.value=t.id;tripForm.value={...t,itinerary:t.itine
 async function deleteTrip(id){if(!confirm('این تور حذف شود؟'))return;try{await api(`/admin/trips/${id}`,{method:'DELETE'});await refresh()}catch(e){error.value=e.message}}
 async function saveArticle(){try{await api('/admin/articles',{method:'POST',body:JSON.stringify(articleForm.value)});message.value='مقاله منتشر شد.';articleForm.value={title:'',excerpt:'',body:''};await refresh()}catch(e){error.value=e.message}}
 async function deleteArticle(id){if(!confirm('مقاله حذف شود؟'))return;try{await api(`/admin/articles/${id}`,{method:'DELETE'});await refresh()}catch(e){error.value=e.message}}
-async function updateBooking(id,status){try{await api(`/admin/bookings/${id}`,{method:'PATCH',body:JSON.stringify({status})});await refresh()}catch(e){error.value=e.message}}
+async function updateBooking(id,status){try{await api(`/admin/bookings/${id}`,{method:'PATCH',body:JSON.stringify({status})});await refresh()}catch(e){error.value=e.message}}\nasync function deleteReview(id){if(!confirm('این نظر برای همیشه حذف شود؟'))return;try{await api(`/admin/reviews/${id}`,{method:'DELETE'});message.value='نظر حذف شد.';await refresh()}catch(e){error.value=e.message}}\nasync function replyReview(id){try{await api(`/admin/reviews/${id}/reply`,{method:'PATCH',body:JSON.stringify({reply:replyDrafts.value[id]||''})});message.value='پاسخ مدیر ثبت شد.';await refresh()}catch(e){error.value=e.message}}\nconst dateText=value=>value?new Date(value).toLocaleDateString('fa-IR'):'—'
 onMounted(refresh)
 </script>
 <template>
@@ -27,7 +27,7 @@ onMounted(refresh)
   <div v-if="auth.user?.role!=='admin'" class="admin-denied"><h1>دسترسی مدیریت</h1><p>برای مشاهده این بخش باید با حساب مدیر وارد شوی.</p><RouterLink to="/" class="btn btn-dark rounded-0">بازگشت به سایت</RouterLink></div>
   <template v-else>
     <div class="admin-heading"><div><span class="eyebrow">CONTROL CENTER</span><h1>پنل مدیریت</h1></div><span class="admin-user">مدیر: {{auth.user.name}}</span></div>
-    <div class="admin-tabs"><button v-for="t in [{id:'trips',name:'مدیریت تورها'},{id:'articles',name:'مقالات وبلاگ'},{id:'bookings',name:'درخواست‌های رزرو'}]" :key="t.id" :class="{active:tab===t.id}" @click="tab=t.id">{{t.name}}</button></div>
+    <div class="admin-tabs"><button v-for="t in [{id:'trips',name:'مدیریت تورها'},{id:'articles',name:'مقالات وبلاگ'},{id:'bookings',name:'درخواست‌های رزرو'},{id:'users',name:'کاربران'},{id:'reviews',name:'نظرات کاربران'}]" :key="t.id" :class="{active:tab===t.id}" @click="tab=t.id">{{t.name}}</button></div>
     <div v-if="error" class="alert alert-danger">{{error}}</div><div v-if="message" class="alert alert-success">{{message}}</div>
     <section v-if="tab==='trips'" class="admin-panel">
       <h2>{{editingId?'ویرایش تور':'افزودن تور جدید'}}</h2>
