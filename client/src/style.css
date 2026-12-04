@@ -140,3 +140,14 @@ img, svg, video, iframe { max-width: 100%; }
 .account-loading{text-align:center;padding:45px;color:var(--muted);font-size:12px}
 @media(max-width:767px){.account-page{padding-top:38px;padding-bottom:60px}.account-heading h1,.account-empty h1{font-size:28px}.account-profile{padding:16px;flex-wrap:wrap}.account-role{margin-right:0}.account-stats{gap:8px}.account-stats article{padding:13px}.account-stats strong{font-size:19px}.account-order{padding:16px}.account-order-details{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.account-order-top{flex-direction:column}.account-heading{align-items:flex-start}}
 @media(max-width:420px){.header-actions{gap:6px}.account-shortcut{font-size:10px}.account-stats small{font-size:9px}.account-stats strong{font-size:17px}}
+
+
+/* Admin user and review moderation */
+.admin-review-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.admin-review-item>p{font-size:12px;line-height:2;color:#53636e;margin:12px 0}
+.admin-review-item .admin-list-row{flex-wrap:wrap;gap:10px}
+.admin-review-item textarea{max-width:100%;resize:vertical}
+.admin-review-reply{background:#f2f0e9;border-right:3px solid var(--gold);padding:12px 15px;margin:12px 0}
+.admin-review-reply strong{font-size:11px;color:#987b4e}
+.admin-review-reply p{font-size:11px;line-height:2;color:#596873;margin:5px 0 0}
+.admin-panel button:disabled,.review-form button:disabled,.booking-box button:disabled{opacity:.6;cursor:not-allowed}
