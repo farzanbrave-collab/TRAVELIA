@@ -11,10 +11,14 @@ async function load(){
  catch(e){error.value=e.message} finally{loading.value=false}
 }
 async function reserve(){
+ if(bookingBusy.value)return
+ bookingBusy.value=true
  try {await api('/bookings',{method:'POST',body:JSON.stringify({tripId:trip.value.id,...booking.value})});message.value='درخواست رزرو ثبت شد. از پنل کاربری قابل پیگیری است.';showBooking.value=false}
- catch(e){message.value=e.message}
+ catch(e){message.value=e.message} finally {bookingBusy.value=false}
 }
 async function sendReview(){
+ if(reviewBusy.value)return
+ reviewBusy.value=true
  try {await api(`/trips/${trip.value.id}/reviews`,{method:'POST',body:JSON.stringify(review.value)});message.value='نظر شما ثبت شد.';review.value.comment='';await load()}
  catch(e){message.value=e.message}
 }
