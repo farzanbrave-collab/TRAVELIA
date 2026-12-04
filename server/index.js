@@ -31,8 +31,16 @@ let users=read('users'),trips=read('trips'),articles=read('articles'),bookings=r
 const seed=async()=>{
  const adminEmail = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase()
  const adminPassword = String(process.env.ADMIN_PASSWORD || '')
- if (adminEmail && adminPassword.length >= 12 && !users.some(u=>u.email===adminEmail)) {
-  users.push({id:id(),name:'مدیر تراولیا',email:adminEmail,password:await bcrypt.hash(adminPassword,12),role:'admin'})
+ if (adminEmail && adminPassword.length >= 12) {
+  const configuredAdmin = users.find(u=>String(u.email||'').trim().toLowerCase()===adminEmail)
+  const passwordHash = await bcrypt.hash(adminPassword,12)
+  if (configuredAdmin) {
+   configuredAdmin.name = 'مدیر تراولیا'
+   configuredAdmin.password = passwordHash
+   configuredAdmin.role = 'admin'
+  } else {
+   users.push({id:id(),name:'مدیر تراولیا',email:adminEmail,password:passwordHash,role:'admin'})
+  }
   write('users',users)
  }
  if(!trips.length){
