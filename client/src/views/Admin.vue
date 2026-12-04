@@ -19,7 +19,10 @@ function editTrip(t){editingId.value=t.id;tripForm.value={...t,itinerary:t.itine
 async function deleteTrip(id){if(!confirm('این تور حذف شود؟'))return;try{await api(`/admin/trips/${id}`,{method:'DELETE'});await refresh()}catch(e){error.value=e.message}}
 async function saveArticle(){try{await api('/admin/articles',{method:'POST',body:JSON.stringify(articleForm.value)});message.value='مقاله منتشر شد.';articleForm.value={title:'',excerpt:'',body:''};await refresh()}catch(e){error.value=e.message}}
 async function deleteArticle(id){if(!confirm('مقاله حذف شود؟'))return;try{await api(`/admin/articles/${id}`,{method:'DELETE'});await refresh()}catch(e){error.value=e.message}}
-async function updateBooking(id,status){try{await api(`/admin/bookings/${id}`,{method:'PATCH',body:JSON.stringify({status})});await refresh()}catch(e){error.value=e.message}}\nasync function deleteReview(id){if(!confirm('این نظر برای همیشه حذف شود؟'))return;try{await api(`/admin/reviews/${id}`,{method:'DELETE'});message.value='نظر حذف شد.';await refresh()}catch(e){error.value=e.message}}\nasync function replyReview(id){try{await api(`/admin/reviews/${id}/reply`,{method:'PATCH',body:JSON.stringify({reply:replyDrafts.value[id]||''})});message.value='پاسخ مدیر ثبت شد.';await refresh()}catch(e){error.value=e.message}}\nconst dateText=value=>value?new Date(value).toLocaleDateString('fa-IR'):'—'
+async function updateBooking(id,status){try{await api(`/admin/bookings/${id}`,{method:'PATCH',body:JSON.stringify({status})});await refresh()}catch(e){error.value=e.message}}
+async function deleteReview(id){if(!confirm('این نظر برای همیشه حذف شود؟'))return;try{await api(`/admin/reviews/${id}`,{method:'DELETE'});message.value='نظر حذف شد.';await refresh()}catch(e){error.value=e.message}}
+async function replyReview(id){try{await api(`/admin/reviews/${id}/reply`,{method:'PATCH',body:JSON.stringify({reply:replyDrafts.value[id]||''})});message.value='پاسخ مدیر ثبت شد.';await refresh()}catch(e){error.value=e.message}}
+const dateText=value=>value?new Date(value).toLocaleDateString('fa-IR'):'—'
 onMounted(refresh)
 </script>
 <template>
