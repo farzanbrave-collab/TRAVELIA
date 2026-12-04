@@ -93,6 +93,18 @@ app.post('/api/auth/login',rateLimit({max:8}),async(req,res)=>{
  if(!user||!await bcrypt.compare(password||'',user.password))return res.status(401).json({message:'ایمیل یا رمز عبور صحیح نیست.'})
  res.json({token:tokenFor(user),user:{id:user.id,name:user.name,email:user.email,role:user.role}})
 })
+app.get('/api/me',auth,(req,res)=>{
+ const user=users.find(u=>u.id===req.user.id)
+ if(!user)return res.status(404).json({message:'حساب کاربری پیدا نشد.'})
+ res.json({user:{id:user.id,name:user.name,email:user.email,role:user.role}})
+})
+app.get('/api/me/bookings',auth,(req,res)=>{
+ const ownBookings=bookings.filter(b=>b.userId===req.user.id).map(b=>{
+  const trip=trips.find(t=>t.id===b.tripId)
+  return {...b,tripTitle:trip?.title||trip?.city||b.tripCity,tripCountry:trip?.country||'',price:trip?.price??null}
+ }).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))
+ res.json({bookings:ownBookings})
+})
 app.get('/api/trips',(req,res)=>res.json({trips}))
 app.get('/api/trips/:id',(req,res)=>{const trip=trips.find(t=>t.id===req.params.id);if(!trip)return res.status(404).json({message:'تور پیدا نشد.'});res.json({trip,reviews:reviews.filter(r=>r.tripId===trip.id)})})
 app.post('/api/trips/:id/reviews',auth,(req,res)=>{
